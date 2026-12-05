@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>نظام إدارة النتائج</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">📚</div>
+      <div>
+        <p class="eyebrow">لوحة التحكم الأكاديمية</p>
+        <h1>نظام إدارة النتائج</h1>
+        <p class="page-subtitle">أضف بيانات الطلاب، تابع نتائجهم، واعرض تقرير لجنة الرأفة بسهولة.</p>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">إدارة البيانات</span>
+            <h2 id="formTitle">بيانات الطالب</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">✎</span>
+        </div>
+
+        <div class="form-group">
+          <label for="studentName">اسم الطالب</label>
+          <input type="text" id="studentName" class="form-control" placeholder="اكتب اسم الطالب" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="grade1">درجة المادة الأولى</label>
+          <input type="number" id="grade1" class="form-control" placeholder="من 0 إلى 100" min="0" max="100">
+        </div>
+        <div class="form-group">
+          <label for="grade2">درجة المادة الثانية</label>
+          <input type="number" id="grade2" class="form-control" placeholder="من 0 إلى 100" min="0" max="100">
+        </div>
+        <div class="form-group">
+          <label for="grade3">درجة المادة الثالثة</label>
+          <input type="number" id="grade3" class="form-control" placeholder="من 0 إلى 100" min="0" max="100">
+        </div>
+        <div class="form-group">
+          <label for="attendance">نسبة الحضور (%)</label>
+          <input type="number" id="attendance" class="form-control" placeholder="من 0 إلى 100" min="0" max="100">
+        </div>
+
+        <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+        <div class="button-stack">
+          <button id="addBtn" type="button" class="btn btn-primary">＋ إضافة طالب</button>
+          <button id="mercyBtn" type="button" class="btn btn-warning">تفعيل لجنة الرأفة</button>
+        </div>
+        <p class="form-note">تأكد من إدخال الدرجات ونسبة الحضور بشكل صحيح قبل الإضافة.</p>
+      </section>
+
+      <section class="content-column">
+        <section class="panel" aria-labelledby="studentsTitle">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">سجل الطلاب</span>
+              <h2 id="studentsTitle">الطلاب المضافون</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">☷</span>
+          </div>
+          <div id="studentsBox">
+            <div class="empty-state">
+              <span class="empty-icon" aria-hidden="true">🗂️</span>
+              <p>لم تتم إضافة أي طالب بعد.</p>
+              <small>ابدأ بإدخال بيانات أول طالب من النموذج.</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel report-panel" aria-labelledby="reportTitle">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">ملخص المعالجة</span>
+              <h2 id="reportTitle">التقرير النهائي للجنة الرأفة</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">▤</span>
+          </div>
+          <div id="reportBox">
+            <div class="empty-state compact">
+              <span class="empty-icon" aria-hidden="true">📊</span>
+              <p>التقرير لم يُنشأ بعد.</p>
+              <small>اضغط على «تفعيل لجنة الرأفة» لعرض النتائج.</small>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <footer class="page-footer">نظام إدارة النتائج <span>•</span> واجهة بسيطة لتنظيم ومتابعة الدرجات</footer>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
